@@ -12,7 +12,6 @@
 #include "Init_entry.hpp"
 #include "System_startup.h"
 #include "boot_timing.hpp"
-#include "buzzer.hpp"
 #include "log.hpp"
 #include <zephyr/kernel.h>
 
@@ -71,7 +70,6 @@ static void HandleInitFail(const InitEntry& entry)
     if (halt)
 	{
         RollbackInitedEntries();                 	// 停机前把硬件放回安全态
-        EXEC_BUZZER_LONG();                         // 长鸣两声即返回，不阻塞日志发送
 
         for (;;) {
             k_msleep(1000);                     // 休眠停机：让 shell 线程把日志发完
@@ -241,25 +239,21 @@ void System_Startup(void)
     k_msleep(kNormalStageDelayMs);
     RunThreadStage(ThreadStage::PreThread);
     k_msleep(kNormalStageDelayMs);
-    EXEC_BUZZER_SHORT();
 
     RunInitStage(InitStage::EarlyInit);
     k_msleep(kNormalStageDelayMs);
     RunThreadStage(ThreadStage::EarlyThread);
     k_msleep(kNormalStageDelayMs);
-    EXEC_BUZZER_SHORT();
 
     RunInitStage(InitStage::MidInit);
     k_msleep(kNormalStageDelayMs);
     RunThreadStage(ThreadStage::MidThread);
     k_msleep(kNormalStageDelayMs);
-    EXEC_BUZZER_SHORT();
 
     RunInitStage(InitStage::LateInit);
     k_msleep(kNormalStageDelayMs);
     RunThreadStage(ThreadStage::LateThread);
     k_msleep(kNormalStageDelayMs);
-    EXEC_BUZZER_SHORT();
 
     RunInitStage(InitStage::AppInit);
     k_msleep(kNormalStageDelayMs);

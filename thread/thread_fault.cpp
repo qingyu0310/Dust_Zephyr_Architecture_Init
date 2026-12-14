@@ -13,7 +13,6 @@
 #include "thread.hpp"
 #include "thread_registry.hpp"
 #include "log.hpp"
-#include "buzzer.hpp"
 #include <zephyr/kernel.h>
 
 #pragma message "Compiling Init/Thread/Thread_fault"
@@ -23,8 +22,6 @@
  */
 [[noreturn]] static void Halt()
 {
-    EXEC_BUZZER_LONG();
-
     const k_tid_t self = k_current_get();
 
     // 先处决其他线程；Exit() 会把目标移出注册表，count 变小时同一位置由尾部补上。

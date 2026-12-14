@@ -11,7 +11,6 @@
 
 #include <zephyr/kernel.h>
 #include "System_startup.h"
-#include "buzzer.hpp"
 #include "log.hpp"
 
 /**
@@ -29,7 +28,6 @@ int main(void)
     if (System_StartupAborted())
     {
         DUST_LOG_ERR("[boot] startup aborted, halting");
-        EXEC_BUZZER_LONG();
 
         for (;;) {
             k_msleep(1000);      // 休眠停机：让 shell 线程把日志发完
